@@ -1,0 +1,85 @@
+{
+  "fabric_id" : "11004",
+  "components" : [ {
+    "PipelineComponent" : {
+      "path" : "dbfs:/FileStore/prophecy/artifacts/staging/cp/__PROJECT_ID_PLACEHOLDER__/__PROJECT_RELEASE_VERSION_PLACEHOLDER__/pipeline/AutomationabhisheksPBTNo-scalafalse10.jar",
+      "nodeName" : "AutomationabhisheksPBTNo-scalafalse10",
+      "id" : "3CoSELUQD-x6iamaprPTe",
+      "language" : "scala",
+      "pipelineId" : "pipelines/AutomationabhisheksPBTNo-scalafalse10"
+    }
+  } ],
+  "request" : {
+    "format" : "MULTI_TASK",
+    "name" : "AutomationabhisheksPBTNo-scalafalse10",
+    "job_clusters" : [ ],
+    "email_notifications" : {
+      "on_start" : [ "abhisheks+e2etests@prophecy.io" ],
+      "on_failure" : [ "abhisheks+e2etests@prophecy.io" ]
+    },
+    "tasks" : [ {
+      "task_key" : "AutomationabhisheksPBTNo-scalafalse10",
+      "new_cluster" : {
+        "ssh_public_keys" : [ ],
+        "spark_version" : "16.4.x-scala2.12",
+        "node_type_id" : "i3.xlarge",
+        "num_workers" : 1,
+        "custom_tags" : {
+          "billing" : "qa",
+          "qa_usage_type" : "sanity"
+        },
+        "init_scripts" : [ ],
+        "spark_conf" : {
+          "spark.prophecy.metadata.fabric.id" : "11004",
+          "spark.prophecy.metadata.job.uri" : "__PROJECT_ID_PLACEHOLDER__/jobs/AutomationabhisheksPBTNo-scalafalse10",
+          "spark.prophecy.metadata.is.interactive.run" : "false",
+          "spark.prophecy.project.id" : "__PROJECT_ID_PLACEHOLDER__",
+          "spark.prophecy.tasks" : "H4sIAAAAAAAAAKtWciwtyc9NLMnMz0tMysgszkjNLg5wCvHL1y1OTsxJTEvMKU41NFCyUirILEjNycxLLdYnTkctADCzUbhbAAAA",
+          "spark.prophecy.metadata.job.branch" : "__PROJECT_RELEASE_VERSION_PLACEHOLDER__",
+          "spark.prophecy.metadata.url" : "__PROPHECY_URL_PLACEHOLDER__",
+          "spark.prophecy.execution.metrics.disabled" : "false",
+          "spark.prophecy.execution.service.url" : "wss://staging.cloud.prophecy.io/execution/eventws",
+          "spark.databricks.isv.product" : "prophecy"
+        },
+        "spark_env_vars" : {
+          "PYSPARK_PYTHON" : "/databricks/python3/bin/python3"
+        },
+        "runtime_engine" : "STANDARD",
+        "aws_attributes" : {
+          "first_on_demand" : 1,
+          "availability" : "SPOT_WITH_FALLBACK",
+          "zone_id" : "auto",
+          "spot_bid_price_percent" : 100
+        },
+        "data_security_mode" : "USER_ISOLATION"
+      },
+      "spark_jar_task" : {
+        "main_class_name" : "io.prophecy.pipelines.automationabhishekspbtnoscalafalse10.Main",
+        "parameters" : [ "-i", "default", "-O", "{}" ]
+      },
+      "libraries" : [ {
+        "maven" : {
+          "coordinates" : "io.prophecy:prophecy-libs_2.12:3.5.0-8.16.0-SNAPSHOT",
+          "repo" : "https://central.sonatype.com/repository/maven-snapshots/"
+        }
+      }, {
+        "jar" : "dbfs:/FileStore/prophecy/artifacts/staging/cp/__PROJECT_ID_PLACEHOLDER__/__PROJECT_RELEASE_VERSION_PLACEHOLDER__/pipeline/AutomationabhisheksPBTNo-scalafalse10.jar"
+      } ],
+      "email_notifications" : { },
+      "max_retries" : 0,
+      "run_if" : "ALL_SUCCESS"
+    } ],
+    "max_concurrent_runs" : 1,
+    "schedule" : {
+      "quartz_cron_expression" : "0 0 0 1/1 * ? 2090",
+      "timezone_id" : "UTC",
+      "pause_status" : "UNPAUSED"
+    }
+  },
+  "cluster_mode" : {
+    "clusterMode" : "Multi"
+  },
+  "secret_scope" : "prophecy_jobs_3",
+  "sorted_processes" : [ "3CoSELUQD-x6iamaprPTe" ],
+  "is_prophecy_managed_fabric" : false
+}
